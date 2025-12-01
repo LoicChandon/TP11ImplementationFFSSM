@@ -4,6 +4,7 @@
 package FFSSM;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class Plongee {
 
@@ -17,6 +18,8 @@ public class Plongee {
 
 	public int duree;
 
+	public ArrayList<Licence> ListeParticipants = new ArrayList<>();
+
 	public Plongee(Site lieu, DiplomeDeMoniteur chefDePalanquee, LocalDate date, int profondeur, int duree) {
 		this.lieu = lieu;
 		this.chefDePalanquee = chefDePalanquee;
@@ -25,9 +28,8 @@ public class Plongee {
 		this.duree = duree;
 	}
 
-	public void ajouteParticipant(Plongeur participant) {
-		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
+	public void ajouteParticipant(Licence participant) {
+		ListeParticipants.add(participant);
 	}
 
 	/**
@@ -37,8 +39,13 @@ public class Plongee {
 	 * @return vrai si la plongée est conforme
 	 */
 	public boolean estConforme() {
-		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		//toutes les licences des plongeurs de la palanquée sont valides à la date de la plongée
+		for (Licence licence : ListeParticipants) {
+			if (!licence.estValide(this.date)) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 }

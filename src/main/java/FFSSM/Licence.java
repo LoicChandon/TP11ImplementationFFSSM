@@ -34,8 +34,8 @@ public class Licence {
      * @return vrai si valide à la date d
      **/
     public boolean estValide(LocalDate d) {
-         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        LocalDate validite = delivrance.plusYears(1);
+        return (validite.isAfter(d) || validite.isEqual(d));
     }
 
 }

@@ -11,6 +11,8 @@ public class DiplomeDeMoniteur {
     private final int numeroDiplome;
     private final Plongeur possesseur;
 
+    private List<Embauche> emplois;
+
     public DiplomeDeMoniteur(Plongeur possesseur, int numeroDiplome) {
         this.numeroDiplome = numeroDiplome;
         this.possesseur = possesseur;
@@ -22,8 +24,15 @@ public class DiplomeDeMoniteur {
      * @return l'employeur actuel de ce moniteur ou null s'il n'en a pas
      */
     public Club employeurActuel() {
-         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        if (emplois.isEmpty()) {
+            return null;
+        }
+        Embauche derniereEmbauche = emplois.get(emplois.size() - 1);
+        if (derniereEmbauche.estTerminee()) {
+            return null;
+        }
+        //retourner l'employeur de la dernière embauche
+        return derniereEmbauche.getEmployeur();
     }
     
     /**
@@ -32,13 +41,15 @@ public class DiplomeDeMoniteur {
      * @param debutNouvelle la date de début de l'embauche
      */
     public void nouvelleEmbauche(Club employeur, LocalDate debutNouvelle) {   
-         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");	    
+        Embauche nouvelleEmbauche = new Embauche(debutNouvelle, this, employeur);
+        emplois.add(nouvelleEmbauche);
     }
 
     public List<Embauche> emplois() {
-         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        for (Embauche e : emplois) {
+            System.out.println(e);
+        }
+        return emplois;
     }
 
 }

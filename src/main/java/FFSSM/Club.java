@@ -3,6 +3,7 @@
  */
 package FFSSM;
 
+import java.util.ArrayList;
 import java.util.Set;
 
 import lombok.Getter;
@@ -22,6 +23,8 @@ public class Club {
     @Getter @Setter
     public String telephone;
 
+    public ArrayList<Plongee> plongeesOrganisees = new ArrayList<>();
+
     public Club(DiplomeDeMoniteur president, String nom) {
         this.president = president;
         this.nom = nom;
@@ -34,8 +37,13 @@ public class Club {
      * @return l'ensemble des plongées non conformes
      */
     public Set<Plongee> plongeesNonConformes() {
-         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        ArrayList<Plongee> nonConformes = new ArrayList<>();
+        for (Plongee p : plongeesOrganisees) {
+            if (!p.estConforme()) {
+                nonConformes.add(p);
+            }
+        }
+        return Set.copyOf(nonConformes);
     }
 
     /**
@@ -43,8 +51,7 @@ public class Club {
      * @param p la nouvelle plongée
      */
     public void organisePlongee(Plongee p) {
-         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        plongeesOrganisees.add(p);
     }
 
 

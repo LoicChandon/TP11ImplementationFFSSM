@@ -11,9 +11,25 @@ public class Embauche {
 
     private LocalDate fin;
 
+    private final DiplomeDeMoniteur employe;
+
+    private final Club employeur;
+
     public Embauche(LocalDate debut, DiplomeDeMoniteur employe, Club employeur) {
         this.debut = debut;
+        this.employe = employe;
+        this.employeur = employeur;
     }
 
-    
+    public Club getEmployeur() {
+        return employeur;
+    }
+
+    public void terminer(LocalDate dateFin) {
+        this.fin = dateFin;
+    }
+
+    public boolean estTerminee() {
+        return fin != null;
+    }
 }
