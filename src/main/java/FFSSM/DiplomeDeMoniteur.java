@@ -4,6 +4,7 @@
 package FFSSM;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 public class DiplomeDeMoniteur {
@@ -12,7 +13,11 @@ public class DiplomeDeMoniteur {
     private final Plongeur possesseur;
 
     private List<Embauche> emplois;
-
+    
+    // initialise la liste des emplois pour éviter les NullPointerException
+    {
+        this.emplois = new ArrayList<>();
+    }
     public DiplomeDeMoniteur(Plongeur possesseur, int numeroDiplome) {
         this.numeroDiplome = numeroDiplome;
         this.possesseur = possesseur;
@@ -45,6 +50,7 @@ public class DiplomeDeMoniteur {
         emplois.add(nouvelleEmbauche);
     }
 
+    //getter emplois en soit
     public List<Embauche> emplois() {
         for (Embauche e : emplois) {
             System.out.println(e);

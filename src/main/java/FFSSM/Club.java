@@ -4,6 +4,7 @@
 package FFSSM;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Set;
 
 import lombok.Getter;
@@ -37,13 +38,13 @@ public class Club {
      * @return l'ensemble des plongées non conformes
      */
     public Set<Plongee> plongeesNonConformes() {
-        ArrayList<Plongee> nonConformes = new ArrayList<>();
+        Set<Plongee> nonConformes = new HashSet<>();
         for (Plongee p : plongeesOrganisees) {
             if (!p.estConforme()) {
                 nonConformes.add(p);
             }
         }
-        return Set.copyOf(nonConformes);
+        return nonConformes;
     }
 
     /**
